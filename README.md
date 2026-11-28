@@ -1,7 +1,12 @@
-# TuneList Manager
+# TuneList Manager: transfer playlists between Plex and Jellyfin
 
-Tidy, back up and move your music playlists on **Jellyfin** and **Plex**, and copy playlists
-between the two, even when the two libraries don't contain the same files.
+**Move your music playlists from Plex to Jellyfin, or from Jellyfin to Plex, in a few clicks.**
+TuneList Manager is a free desktop app (Windows, macOS, Linux and Docker) that copies playlists from one media
+server to the other and matches every song by its metadata, so it works even when the two libraries are organised
+differently and the file paths don't match. You also get a report of what matched and what didn't.
+
+It is also a playlist manager for both servers: bulk rename, merge, de-duplicate, back up, restore, import and
+export playlists (M3U8, CSV, JSON), and delete many at once.
 
 ![TuneList Manager, light](screenshots/light.png)
 
@@ -18,11 +23,23 @@ Get the latest build from the **[Releases](../../releases/latest)** page.
 
 Every release includes `SHA256SUMS.txt` so you can check your download.
 
-## What it does
+## Transfer playlists between Plex and Jellyfin
+
+Switching servers, or running both? Plex and Jellyfin can't import each other's playlists, and a plain M3U file
+breaks as soon as the folder paths differ. TuneList Manager reads the playlist from one server, finds each song in
+the other server's library, and builds the playlist there.
+
+- **Plex to Jellyfin and Jellyfin to Plex.** Pick one or many playlists and copy them in one go.
+- **Matches by metadata, not file path.** It tries the MusicBrainz id first, then artist, album and title with the
+  track length, then looser matches, so it works with different folder layouts and file names.
+- **See what was missed.** A report lists the songs that matched and the ones that couldn't be found.
+- **Safe to try.** Use *Dry run* to preview a copy before anything is written, and *Retry failed* for the rest.
+- Works with several saved servers, Plex Home users, and Jellyfin users other than your own (admin).
+
+## What else it does
 
 - Tick playlists, then clear their tracks, delete them, rename in bulk, merge, duplicate, remove repeated tracks or sort.
 - Edit one playlist by hand: remove, re-order, and add tracks by searching your library. Playlist covers are shown.
-- **Copy playlists Plex to Jellyfin and back.** Songs are matched by metadata (MusicBrainz id, artist, album, title, length), and you get a report of what matched and what didn't.
 - Safety first: an automatic backup before anything destructive, **dry run**, **Cancel**, **Retry failed**, and a saved log. Backups can be imported back.
 - Import and export M3U8, CSV and JSON.
 - Several saved servers. Jellyfin: password, API key or Quick Connect. Plex: sign in through plex.tv, including Plex Home users. Jellyfin admins can manage other users' playlists.
