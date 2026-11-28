@@ -58,7 +58,9 @@ and Plex can't hold an empty playlist.
 
 ## Support the project
 
-If TuneList Manager saved you time, you can [buy me a coffee](https://buymeacoffee.com/gnit). Thank you!
+If TuneList Manager saved you time, a coffee is always appreciated. Thank you!
+
+<a href="https://buymeacoffee.com/gnit"><img src="screenshots/buy-me-a-coffee.png" alt="Buy me a coffee" width="200"></a>
 
 ## Licence
 
