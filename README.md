@@ -1,5 +1,17 @@
 # TuneList Manager: transfer playlists between Plex and Jellyfin
 
+[![Latest release](https://img.shields.io/github/v/release/g-nit/tunelist-manager-downloads?label=release&color=f0a500)](https://github.com/g-nit/tunelist-manager-downloads/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/g-nit/tunelist-manager-downloads/total?label=downloads&color=blue)](https://github.com/g-nit/tunelist-manager-downloads/releases)
+![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
+[![Docker](https://img.shields.io/badge/Docker-ghcr.io-2496ED?logo=docker&logoColor=white)](#download)
+![Plex](https://img.shields.io/badge/Plex-EBAF00?logo=plex&logoColor=black)
+![Jellyfin](https://img.shields.io/badge/Jellyfin-00A4DC?logo=jellyfin&logoColor=white)
+[![License: Freeware](https://img.shields.io/badge/License-Freeware-lightgrey)](LICENSE.txt)
+[![GitHub stars](https://img.shields.io/github/stars/g-nit/tunelist-manager-downloads?style=flat&color=yellow)](https://github.com/g-nit/tunelist-manager-downloads/stargazers)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-gnit-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/gnit)
+
 **Move your music playlists from Plex to Jellyfin, or from Jellyfin to Plex, in a few clicks.**
 TuneList Manager is a free desktop app (Windows, macOS, Linux and Docker) that copies playlists from one media
 server to the other and matches every song by its metadata, so it works even when the two libraries are organised
