@@ -32,6 +32,27 @@ Every release includes `SHA256SUMS.txt` so you can check your download.
 
 ## Docker
 
+The same window, in your browser. Good for a NAS or home server.
+
+**Docker Compose** (save as `compose.yml`, change the password, then run `docker compose up -d`):
+
+```yaml
+services:
+  tunelist:
+    image: ghcr.io/g-nit/tunelist-manager:latest
+    container_name: tunelist
+    ports:
+      - "6080:6080"                  # then open http://<your-machine>:6080
+    environment:
+      - VNC_PASSWORD=change-me       # the password the browser asks for
+    volumes:
+      - ./tunelist-data:/config      # settings, backups and logs
+    user: "1000:1000"                # the tunelist-data folder must be writable by this user
+    restart: unless-stopped
+```
+
+**Or a single command:**
+
 ```
 docker run -d --name tunelist -p 6080:6080 \
   -e VNC_PASSWORD=choose-a-password \
@@ -40,9 +61,12 @@ docker run -d --name tunelist -p 6080:6080 \
 ```
 
 Open `http://<your-machine>:6080` and enter the password. If you leave `VNC_PASSWORD` out, a random one is
-printed in the container log. The window is protected by that password, because it holds your server sign-ins, so
-don't expose port 6080 to the internet without a reverse proxy and HTTPS. Settings, backups and logs live in `/config`
-(the folder must be writable by user id 1000). A `compose.yml` example is in this repo.
+printed in the container log (`docker logs tunelist`).
+
+- The password protects the window, because it holds your server sign-ins. Don't expose port 6080 to the internet
+  without a reverse proxy and HTTPS.
+- Settings, backups and logs live in `/config`. With the compose file above that is the `tunelist-data` folder next
+  to it; on a Synology NAS, create the folder first and give user id 1000 write access to it.
 
 ## Privacy
 

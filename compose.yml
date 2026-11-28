@@ -1,11 +1,12 @@
 services:
   tunelist:
-    image: ghcr.io/g-nit/tunelist-manager:latest   # or use "build: ." instead
-    # build: .
+    image: ghcr.io/g-nit/tunelist-manager:latest
+    container_name: tunelist
     ports:
-      - "6080:6080"                 # open http://<your-nas-or-pc>:6080
+      - "6080:6080"                  # then open http://<your-machine>:6080
     environment:
-      - VNC_PASSWORD=change-me      # the password the browser asks for
+      - VNC_PASSWORD=change-me       # the password the browser asks for
     volumes:
-      - ./tunelist-data:/config     # settings, backups, logs (the folder must be writable by uid 1000)
+      - ./tunelist-data:/config      # settings, backups and logs
+    user: "1000:1000"                # the tunelist-data folder must be writable by this user
     restart: unless-stopped
