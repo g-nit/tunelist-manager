@@ -1,0 +1,11 @@
+services:
+  tunelist:
+    image: ghcr.io/g-nit/tunelist-manager:latest   # or use "build: ." instead
+    # build: .
+    ports:
+      - "6080:6080"                 # open http://<your-nas-or-pc>:6080
+    environment:
+      - VNC_PASSWORD=change-me      # the password the browser asks for
+    volumes:
+      - ./tunelist-data:/config     # settings, backups, logs (the folder must be writable by uid 1000)
+    restart: unless-stopped

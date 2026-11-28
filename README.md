@@ -1,0 +1,65 @@
+# TuneList Manager
+
+Tidy, back up and move your music playlists on **Jellyfin** and **Plex**, and copy playlists
+between the two, even when the two libraries don't contain the same files.
+
+![TuneList Manager, light](screenshots/light.png)
+
+## Download
+
+Get the latest build from the **[Releases](../../releases/latest)** page.
+
+| System | File | Notes |
+|---|---|---|
+| Windows 10/11 | `TuneList-Manager-Windows.exe` | Double-click to run. Windows may show a SmartScreen warning because the program isn't code-signed yet: choose *More info*, then *Run anyway*. |
+| macOS | `TuneList-Manager-macOS.zip` | Unzip, then right-click the app and choose *Open* the first time (it isn't notarised yet). |
+| Linux (x86-64) | `TuneList-Manager-Linux-x86_64.tar.gz` | Unpack and run `./TuneList-Manager`. Needs the `tk` system library (Debian/Ubuntu: `sudo apt install python3-tk` pulls it in). |
+| Docker (NAS, server) | `ghcr.io/g-nit/tunelist-manager` | The same window in your browser. See below. |
+
+Every release includes `SHA256SUMS.txt` so you can check your download.
+
+## What it does
+
+- Tick playlists, then clear their tracks, delete them, rename in bulk, merge, duplicate, remove repeated tracks or sort.
+- Edit one playlist by hand: remove, re-order, and add tracks by searching your library. Playlist covers are shown.
+- **Copy playlists Plex to Jellyfin and back.** Songs are matched by metadata (MusicBrainz id, artist, album, title, length), and you get a report of what matched and what didn't.
+- Safety first: an automatic backup before anything destructive, **dry run**, **Cancel**, **Retry failed**, and a saved log. Backups can be imported back.
+- Import and export M3U8, CSV and JSON.
+- Several saved servers. Jellyfin: password, API key or Quick Connect. Plex: sign in through plex.tv, including Plex Home users. Jellyfin admins can manage other users' playlists.
+- Light and dark mode. Music playlists only for now.
+
+![TuneList Manager, dark](screenshots/dark.png)
+
+## Docker
+
+```
+docker run -d --name tunelist -p 6080:6080 \
+  -e VNC_PASSWORD=choose-a-password \
+  -v tunelist-data:/config \
+  ghcr.io/g-nit/tunelist-manager:latest
+```
+
+Open `http://<your-machine>:6080` and enter the password. If you leave `VNC_PASSWORD` out, a random one is
+printed in the container log. The window is protected by that password, because it holds your server sign-ins, so
+don't expose port 6080 to the internet without a reverse proxy and HTTPS. Settings, backups and logs live in `/config`
+(the folder must be writable by user id 1000). A `compose.yml` example is in this repo.
+
+## Privacy
+
+The program talks only to the servers you add, and to plex.tv when you sign in to Plex. No analytics, no telemetry.
+Passwords are never stored. Sign-in tokens are encrypted with Windows' own protection on Windows; on macOS, Linux
+and Docker they are kept in a settings file that only your user account can read (not encrypted).
+
+## Supported servers
+
+Built against the documented Jellyfin (10.8 and newer) and Plex Media Server APIs. **Try a copy or delete on a
+throwaway playlist first** and report anything odd under *Issues*. Plex smart playlists can't be edited track by track,
+and Plex can't hold an empty playlist.
+
+## Support the project
+
+If TuneList Manager saved you time, you can [buy me a coffee](https://buymeacoffee.com/gnit). Thank you!
+
+## Licence
+
+Free to use; the source code is private. See [LICENSE.txt](LICENSE.txt). Not affiliated with or endorsed by Jellyfin or Plex.
