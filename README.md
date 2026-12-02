@@ -1,7 +1,28 @@
-# TuneList Manager
+# TuneList Manager: transfer playlists between Plex and Jellyfin
 
-Tidy, back up and move your music playlists on **Jellyfin** and **Plex**, and copy playlists
-between the two, even when the two libraries don't contain the same files.
+![TuneList Manager Pro: copy music playlists between Plex and Jellyfin](screenshots/banner.png)
+
+[![Latest release](https://img.shields.io/github/v/release/g-nit/tunelist-manager-downloads?label=release&color=f0a500)](https://github.com/g-nit/tunelist-manager-downloads/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/g-nit/tunelist-manager-downloads/total?label=downloads&color=blue)](https://github.com/g-nit/tunelist-manager-downloads/releases)
+[![Windows](https://custom-icon-badges.demolab.com/badge/Windows-0078D6?logo=windows11&logoColor=white)](#download)
+![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
+[![Docker](https://img.shields.io/badge/Docker-ghcr.io-2496ED?logo=docker&logoColor=white)](#download)
+![Plex](https://img.shields.io/badge/Plex-EBAF00?logo=plex&logoColor=black)
+![Jellyfin](https://img.shields.io/badge/Jellyfin-00A4DC?logo=jellyfin&logoColor=white)
+[![License: Free + Pro](https://img.shields.io/badge/License-Free%20%2B%20Pro-lightgrey)](LICENSE.txt)
+[![GitHub stars](https://img.shields.io/github/stars/g-nit/tunelist-manager-downloads?style=flat&color=yellow)](https://github.com/g-nit/tunelist-manager-downloads/stargazers)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-gnit-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/gnit)
+
+**Move your music playlists from Plex to Jellyfin, or from Jellyfin to Plex, in a few clicks.**
+TuneList Manager is a desktop app (Windows, macOS, Linux and Docker) that copies playlists from one media
+server to the other and matches every song by its metadata, so it works even when the two libraries are organised
+differently and the file paths don't match. You also get a report of what matched and what didn't.
+
+**Free:** a playlist manager for both servers. Bulk rename, merge, de-duplicate, back up, restore, import and
+export playlists (M3U8, CSV, JSON), and delete many at once.
+**TuneList Pro:** adds *Copy to server*, the playlist transfer between Plex and Jellyfin
+([get Pro](https://buy.polar.sh/polar_cl_FICa2MTird93jqPRln3s8JhOqmNietp1INikj4eDafJ), one-time purchase).
 
 ![TuneList Manager, light](screenshots/light.png)
 
@@ -13,20 +34,33 @@ Get the latest build from the **[Releases](../../releases/latest)** page.
 |---|---|---|
 | Windows 10/11 | `TuneList-Manager-Windows.exe` | Double-click to run. Windows may show a SmartScreen warning because the program isn't code-signed yet: choose *More info*, then *Run anyway*. |
 | macOS | `TuneList-Manager-macOS.zip` | Unzip, then right-click the app and choose *Open* the first time (it isn't notarised yet). |
-| Linux, PC or server (x86-64) | `TuneList-Manager-Linux-x86_64.tar.gz` or `tunelist-manager_<version>_amd64.deb` | Unpack and run `./TuneList-Manager`, or `sudo apt install ./tunelist-manager_*_amd64.deb` for a menu entry. |
-| Raspberry Pi 3/4/5 on 64-bit OS, ARM64 Linux | `TuneList-Manager-Linux-aarch64.tar.gz` or `tunelist-manager_<version>_arm64.deb` | Same steps as above. Check with `uname -m`: it says `aarch64`. |
-| Raspberry Pi 2/3/4/5 on 32-bit OS | `TuneList-Manager-Linux-armv7l.tar.gz` or `tunelist-manager_<version>_armhf.deb` | Same steps. `uname -m` says `armv7l`. The original Pi 1 and Zero aren't supported. |
-| Docker (NAS, server, Raspberry Pi) | `ghcr.io/g-nit/tunelist-manager` | The same window in your browser. Works on x86-64, ARM64 and ARMv7. See below. |
+| Linux (x86-64) | `TuneList-Manager-Linux-x86_64.tar.gz` | Unpack and run `./TuneList-Manager`. Needs the `tk` system library (Debian/Ubuntu: `sudo apt install python3-tk` pulls it in). |
+| Docker (NAS, server) | `ghcr.io/g-nit/tunelist-manager` | The same window in your browser. See below. |
 
 Every release includes `SHA256SUMS.txt` so you can check your download.
 
-Linux files need Debian 12, Ubuntu 22.04, Raspberry Pi OS Bookworm or newer, with a desktop (they open a normal window). On an older system or a Pi without a desktop, use Docker.
+## Transfer playlists between Plex and Jellyfin (TuneList Pro)
 
-## What it does
+Switching servers, or running both? Plex and Jellyfin can't import each other's playlists, and a plain M3U file
+breaks as soon as the folder paths differ. TuneList Manager reads the playlist from one server, finds each song in
+the other server's library, and builds the playlist there.
+
+- **Plex to Jellyfin and Jellyfin to Plex.** Pick one or many playlists and copy them in one go.
+- **Matches by metadata, not file path.** It tries the MusicBrainz id first, then artist, album and title with the
+  track length, then looser matches, so it works with different folder layouts and file names.
+- **See what was missed.** A report lists the songs that matched and the ones that couldn't be found.
+- **Safe to try.** Use *Dry run* to preview a copy before anything is written, and *Retry failed* for the rest.
+- Works with several saved servers, Plex Home users, and Jellyfin users other than your own (admin).
+
+**Copy to server is part of TuneList Pro**, a one-time purchase from [Polar](https://buy.polar.sh/polar_cl_FICa2MTird93jqPRln3s8JhOqmNietp1INikj4eDafJ).
+After buying, paste the license key you receive into *Settings, TuneList Pro* in the app and choose *Activate*.
+The app checks the key online with Polar when you activate it, then once a week, and keeps working offline
+for a month between checks. Everything else in the app is free and needs no key.
+
+## What the free version does
 
 - Tick playlists, then clear their tracks, delete them, rename in bulk, merge, duplicate, remove repeated tracks or sort.
 - Edit one playlist by hand: remove, re-order, and add tracks by searching your library. Playlist covers are shown.
-- **Copy playlists Plex to Jellyfin and back.** Songs are matched by metadata (MusicBrainz id, artist, album, title, length), and you get a report of what matched and what didn't.
 - Safety first: an automatic backup before anything destructive, **dry run**, **Cancel**, **Retry failed**, and a saved log. Backups can be imported back.
 - Import and export M3U8, CSV and JSON.
 - Several saved servers. Jellyfin: password, API key or Quick Connect. Plex: sign in through plex.tv, including Plex Home users. Jellyfin admins can manage other users' playlists.
@@ -75,6 +109,7 @@ printed in the container log (`docker logs tunelist`).
 ## Privacy
 
 The program talks only to the servers you add, and to plex.tv when you sign in to Plex. No analytics, no telemetry.
+If you activate TuneList Pro, your license key is sent to Polar (api.polar.sh) to check it, and nothing else.
 Passwords are never stored. Sign-in tokens are encrypted with Windows' own protection on Windows; on macOS, Linux
 and Docker they are kept in a settings file that only your user account can read (not encrypted).
 
@@ -92,4 +127,4 @@ If TuneList Manager saved you time, a coffee is always appreciated. Thank you!
 
 ## Licence
 
-Free to use; the source code is private. See [LICENSE.txt](LICENSE.txt). Not affiliated with or endorsed by Jellyfin or Plex.
+The free features are free to use; *Copy to server* needs a TuneList Pro license key. The source code is private. See [LICENSE.txt](LICENSE.txt). Not affiliated with or endorsed by Jellyfin or Plex.
