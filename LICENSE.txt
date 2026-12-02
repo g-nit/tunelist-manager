@@ -14,7 +14,7 @@ Copyright (c) 2026 the TuneList Manager author. All rights reserved.
    Always keep backups of data you care about. The author is not liable for any loss or damage.
 5. A TuneList Pro license key is for the person or business that bought it, for use on their own
    computers. Do not share, resell or publish keys, and do not bypass or tamper with the license check.
-   Keys from refunded or charged-back purchases stop working. Refunds follow Gumroad's policy.
+   Keys from refunded or charged-back purchases stop working. Refunds follow Polar's policy.
 6. Not affiliated with or endorsed by Jellyfin or Plex. Their names and logos belong to their owners.
 
 (Draft terms - have a lawyer check them before relying on them.)

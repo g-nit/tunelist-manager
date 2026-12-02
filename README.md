@@ -22,7 +22,7 @@ differently and the file paths don't match. You also get a report of what matche
 **Free:** a playlist manager for both servers. Bulk rename, merge, de-duplicate, back up, restore, import and
 export playlists (M3U8, CSV, JSON), and delete many at once.
 **TuneList Pro:** adds *Copy to server*, the playlist transfer between Plex and Jellyfin
-([get Pro](https://ncshoppe.gumroad.com/l/tunelist-pro), one-time purchase).
+([get Pro](https://buy.polar.sh/polar_cl_FICa2MTird93jqPRln3s8JhOqmNietp1INikj4eDafJ), one-time purchase).
 
 ![TuneList Manager, light](screenshots/light.png)
 
@@ -52,9 +52,9 @@ the other server's library, and builds the playlist there.
 - **Safe to try.** Use *Dry run* to preview a copy before anything is written, and *Retry failed* for the rest.
 - Works with several saved servers, Plex Home users, and Jellyfin users other than your own (admin).
 
-**Copy to server is part of TuneList Pro**, a one-time purchase from [Gumroad](https://ncshoppe.gumroad.com/l/tunelist-pro).
+**Copy to server is part of TuneList Pro**, a one-time purchase from [Polar](https://buy.polar.sh/polar_cl_FICa2MTird93jqPRln3s8JhOqmNietp1INikj4eDafJ).
 After buying, paste the license key you receive into *Settings, TuneList Pro* in the app and choose *Activate*.
-The app checks the key online with Gumroad when you activate it, then once a week, and keeps working offline
+The app checks the key online with Polar when you activate it, then once a week, and keeps working offline
 for a month between checks. Everything else in the app is free and needs no key.
 
 ## What the free version does
@@ -109,7 +109,7 @@ printed in the container log (`docker logs tunelist`).
 ## Privacy
 
 The program talks only to the servers you add, and to plex.tv when you sign in to Plex. No analytics, no telemetry.
-If you activate TuneList Pro, your license key is sent to Gumroad (api.gumroad.com) to check it, and nothing else.
+If you activate TuneList Pro, your license key is sent to Polar (api.polar.sh) to check it, and nothing else.
 Passwords are never stored. Sign-in tokens are encrypted with Windows' own protection on Windows; on macOS, Linux
 and Docker they are kept in a settings file that only your user account can read (not encrypted).
 
