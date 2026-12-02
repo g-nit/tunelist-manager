@@ -34,8 +34,12 @@ Get the latest build from the **[Releases](../../releases/latest)** page.
 |---|---|---|
 | Windows 10/11 | `TuneList-Manager-Windows.exe` | Double-click to run. Windows may show a SmartScreen warning because the program isn't code-signed yet: choose *More info*, then *Run anyway*. |
 | macOS | `TuneList-Manager-macOS.zip` | Unzip, then right-click the app and choose *Open* the first time (it isn't notarised yet). |
-| Linux (x86-64) | `TuneList-Manager-Linux-x86_64.tar.gz` | Unpack and run `./TuneList-Manager`. Needs the `tk` system library (Debian/Ubuntu: `sudo apt install python3-tk` pulls it in). |
-| Docker (NAS, server) | `ghcr.io/g-nit/tunelist-manager` | The same window in your browser. See below. |
+| Linux, PC or server (x86-64) | `TuneList-Manager-Linux-x86_64.tar.gz` or `tunelist-manager_<version>_amd64.deb` | Unpack and run `./TuneList-Manager`, or `sudo apt install ./tunelist-manager_*_amd64.deb` for a menu entry. |
+| Raspberry Pi 3/4/5 on 64-bit OS, ARM64 Linux | `TuneList-Manager-Linux-aarch64.tar.gz` or `tunelist-manager_<version>_arm64.deb` | Same steps. `uname -m` says `aarch64`. |
+| Raspberry Pi 2/3/4/5 on 32-bit OS | `TuneList-Manager-Linux-armv7l.tar.gz` or `tunelist-manager_<version>_armhf.deb` | Same steps. `uname -m` says `armv7l`. The original Pi 1 and Zero aren't supported. |
+| Docker (NAS, server, Raspberry Pi) | `ghcr.io/g-nit/tunelist-manager` | The same window in your browser. Works on x86-64, ARM64 and ARMv7. See below. |
+
+Linux files need Debian 12, Ubuntu 22.04, Raspberry Pi OS Bookworm or newer, with a desktop. On an older system or a Pi without a desktop, use Docker.
 
 Every release includes `SHA256SUMS.txt` so you can check your download.
 
