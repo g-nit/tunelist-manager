@@ -1,5 +1,7 @@
 # TuneList Manager: transfer playlists between Plex and Jellyfin
 
+![TuneList Manager Pro: copy music playlists between Plex and Jellyfin](screenshots/banner.png)
+
 [![Latest release](https://img.shields.io/github/v/release/g-nit/tunelist-manager-downloads?label=release&color=f0a500)](https://github.com/g-nit/tunelist-manager-downloads/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/g-nit/tunelist-manager-downloads/total?label=downloads&color=blue)](https://github.com/g-nit/tunelist-manager-downloads/releases)
 [![Windows](https://custom-icon-badges.demolab.com/badge/Windows-0078D6?logo=windows11&logoColor=white)](#download)
