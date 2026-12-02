@@ -8,17 +8,19 @@
 [![Docker](https://img.shields.io/badge/Docker-ghcr.io-2496ED?logo=docker&logoColor=white)](#download)
 ![Plex](https://img.shields.io/badge/Plex-EBAF00?logo=plex&logoColor=black)
 ![Jellyfin](https://img.shields.io/badge/Jellyfin-00A4DC?logo=jellyfin&logoColor=white)
-[![License: Freeware](https://img.shields.io/badge/License-Freeware-lightgrey)](LICENSE.txt)
+[![License: Free + Pro](https://img.shields.io/badge/License-Free%20%2B%20Pro-lightgrey)](LICENSE.txt)
 [![GitHub stars](https://img.shields.io/github/stars/g-nit/tunelist-manager-downloads?style=flat&color=yellow)](https://github.com/g-nit/tunelist-manager-downloads/stargazers)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-gnit-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/gnit)
 
 **Move your music playlists from Plex to Jellyfin, or from Jellyfin to Plex, in a few clicks.**
-TuneList Manager is a free desktop app (Windows, macOS, Linux and Docker) that copies playlists from one media
+TuneList Manager is a desktop app (Windows, macOS, Linux and Docker) that copies playlists from one media
 server to the other and matches every song by its metadata, so it works even when the two libraries are organised
 differently and the file paths don't match. You also get a report of what matched and what didn't.
 
-It is also a playlist manager for both servers: bulk rename, merge, de-duplicate, back up, restore, import and
+**Free:** a playlist manager for both servers. Bulk rename, merge, de-duplicate, back up, restore, import and
 export playlists (M3U8, CSV, JSON), and delete many at once.
+**TuneList Pro:** adds *Copy to server*, the playlist transfer between Plex and Jellyfin
+([get Pro](https://ncshoppe.gumroad.com/l/tunelist-pro), one-time purchase).
 
 ![TuneList Manager, light](screenshots/light.png)
 
@@ -35,7 +37,7 @@ Get the latest build from the **[Releases](../../releases/latest)** page.
 
 Every release includes `SHA256SUMS.txt` so you can check your download.
 
-## Transfer playlists between Plex and Jellyfin
+## Transfer playlists between Plex and Jellyfin (TuneList Pro)
 
 Switching servers, or running both? Plex and Jellyfin can't import each other's playlists, and a plain M3U file
 breaks as soon as the folder paths differ. TuneList Manager reads the playlist from one server, finds each song in
@@ -48,7 +50,12 @@ the other server's library, and builds the playlist there.
 - **Safe to try.** Use *Dry run* to preview a copy before anything is written, and *Retry failed* for the rest.
 - Works with several saved servers, Plex Home users, and Jellyfin users other than your own (admin).
 
-## What else it does
+**Copy to server is part of TuneList Pro**, a one-time purchase from [Gumroad](https://ncshoppe.gumroad.com/l/tunelist-pro).
+After buying, paste the license key you receive into *Settings, TuneList Pro* in the app and choose *Activate*.
+The app checks the key online with Gumroad when you activate it, then once a week, and keeps working offline
+for a month between checks. Everything else in the app is free and needs no key.
+
+## What the free version does
 
 - Tick playlists, then clear their tracks, delete them, rename in bulk, merge, duplicate, remove repeated tracks or sort.
 - Edit one playlist by hand: remove, re-order, and add tracks by searching your library. Playlist covers are shown.
@@ -100,6 +107,7 @@ printed in the container log (`docker logs tunelist`).
 ## Privacy
 
 The program talks only to the servers you add, and to plex.tv when you sign in to Plex. No analytics, no telemetry.
+If you activate TuneList Pro, your license key is sent to Gumroad (api.gumroad.com) to check it, and nothing else.
 Passwords are never stored. Sign-in tokens are encrypted with Windows' own protection on Windows; on macOS, Linux
 and Docker they are kept in a settings file that only your user account can read (not encrypted).
 
@@ -117,4 +125,4 @@ If TuneList Manager saved you time, a coffee is always appreciated. Thank you!
 
 ## Licence
 
-Free to use; the source code is private. See [LICENSE.txt](LICENSE.txt). Not affiliated with or endorsed by Jellyfin or Plex.
+The free features are free to use; *Copy to server* needs a TuneList Pro license key. The source code is private. See [LICENSE.txt](LICENSE.txt). Not affiliated with or endorsed by Jellyfin or Plex.

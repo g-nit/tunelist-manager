@@ -3,7 +3,8 @@ TuneList Manager - Freeware Licence (source is proprietary)
 Copyright (c) 2026 the TuneList Manager author. All rights reserved.
 
 1. The compiled programs and Docker images ("the Software") are free to download and use,
-   for personal and commercial use, at no charge.
+   for personal and commercial use, at no charge. The feature "Copy to server" ("TuneList Pro")
+   is unlocked by a license key, which is sold separately.
 2. The source code is private and is not licensed to you. You may not decompile,
    reverse engineer or extract source from the Software except where the law says you may
    despite this restriction.
@@ -11,6 +12,9 @@ Copyright (c) 2026 the TuneList Manager author. All rights reserved.
    official, unmodified download links.
 4. The Software is provided "as is", without warranty of any kind. You use it at your own risk.
    Always keep backups of data you care about. The author is not liable for any loss or damage.
-5. Not affiliated with or endorsed by Jellyfin or Plex. Their names and logos belong to their owners.
+5. A TuneList Pro license key is for the person or business that bought it, for use on their own
+   computers. Do not share, resell or publish keys, and do not bypass or tamper with the license check.
+   Keys from refunded or charged-back purchases stop working. Refunds follow Gumroad's policy.
+6. Not affiliated with or endorsed by Jellyfin or Plex. Their names and logos belong to their owners.
 
 (Draft terms - have a lawyer check them before relying on them.)
