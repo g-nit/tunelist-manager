@@ -2,8 +2,8 @@
 
 ![TuneList Manager Pro: copy music playlists between Plex and Jellyfin](screenshots/banner.png)
 
-[![Latest release](https://img.shields.io/github/v/release/g-nit/tunelist-manager-downloads?label=release&color=f0a500)](https://github.com/g-nit/tunelist-manager-downloads/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/g-nit/tunelist-manager-downloads/total?label=downloads&color=blue)](https://github.com/g-nit/tunelist-manager-downloads/releases)
+[![Latest release](https://img.shields.io/github/v/release/g-nit/tunelist-manager?label=release&color=f0a500)](https://github.com/g-nit/tunelist-manager/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/g-nit/tunelist-manager/total?label=downloads&color=blue)](https://github.com/g-nit/tunelist-manager/releases)
 [![Windows](https://custom-icon-badges.demolab.com/badge/Windows-0078D6?logo=windows11&logoColor=white)](#download)
 ![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
@@ -11,7 +11,7 @@
 ![Plex](https://img.shields.io/badge/Plex-EBAF00?logo=plex&logoColor=black)
 ![Jellyfin](https://img.shields.io/badge/Jellyfin-00A4DC?logo=jellyfin&logoColor=white)
 [![License: Free + Pro](https://img.shields.io/badge/License-Free%20%2B%20Pro-lightgrey)](LICENSE.txt)
-[![GitHub stars](https://img.shields.io/github/stars/g-nit/tunelist-manager-downloads?style=flat&color=yellow)](https://github.com/g-nit/tunelist-manager-downloads/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/g-nit/tunelist-manager?style=flat&color=yellow)](https://github.com/g-nit/tunelist-manager/stargazers)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-gnit-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/gnit)
 
 **Move your music playlists from Plex to Jellyfin, or from Jellyfin to Plex, in a few clicks.**
