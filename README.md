@@ -49,9 +49,18 @@ Every release includes `SHA256SUMS.txt` so you can check your download.
 
 ![Copying playlists from Plex to Jellyfin](screenshots/tunelist-copy-plex-to-jellyfin.gif)
 
-**Preview with a dry run, then copy from Jellyfin to Plex** (TuneList Pro)
+**Preview with a dry run first, so nothing changes until you're happy** (TuneList Pro)
 
-![Dry run, then copying from Jellyfin to Plex](screenshots/tunelist-copy-jellyfin-to-plex-dry-run.gif)
+![Dry run preview before copying](screenshots/tunelist-copy-dry-run.gif)
+
+Every copy ends with a plain-language results window: a progress bar and cover for each playlist, how many songs
+matched, and a "Songs not found" tab you can save as a spreadsheet.
+
+**Browse the music on your server and add songs to playlists** (free)
+
+![Browsing the music library and adding songs to a playlist](screenshots/tunelist-browse-music.gif)
+
+Your music is only loaded when you open the window, so the app still starts fast.
 
 **Clean up lots of playlists at once** (free)
 
@@ -78,6 +87,7 @@ for a month between checks. Everything else in the app is free and needs no key.
 ## What the free version does
 
 - Tick playlists, then clear their tracks, delete them, rename in bulk, merge, duplicate, remove repeated tracks or sort.
+- **Browse music:** search everything on your server and add songs to an existing or new playlist. The library loads only when you open it.
 - Edit one playlist by hand: remove, re-order, and add tracks by searching your library. Playlist covers are shown.
 - Safety first: an automatic backup before anything destructive, **dry run**, **Cancel**, **Retry failed**, and a saved log. Backups can be imported back.
 - Import and export M3U8, CSV and JSON.
