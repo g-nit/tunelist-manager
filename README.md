@@ -43,6 +43,20 @@ Linux files need Debian 12, Ubuntu 22.04, Raspberry Pi OS Bookworm or newer, wit
 
 Every release includes `SHA256SUMS.txt` so you can check your download.
 
+## See it in action
+
+**Copy playlists from Plex to Jellyfin** (TuneList Pro)
+
+![Copying playlists from Plex to Jellyfin](screenshots/tunelist-copy-plex-to-jellyfin.gif)
+
+**Preview with a dry run, then copy from Jellyfin to Plex** (TuneList Pro)
+
+![Dry run, then copying from Jellyfin to Plex](screenshots/tunelist-copy-jellyfin-to-plex-dry-run.gif)
+
+**Clean up lots of playlists at once** (free)
+
+![Removing duplicate tracks, renaming and merging playlists](screenshots/tunelist-bulk-manage-playlists.gif)
+
 ## Transfer playlists between Plex and Jellyfin (TuneList Pro)
 
 Switching servers, or running both? Plex and Jellyfin can't import each other's playlists, and a plain M3U file
