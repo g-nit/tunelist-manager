@@ -1,0 +1,141 @@
+# Builds the downloads the NAS can't make (Windows, macOS, Linux ARM64 and ARMv7) and adds them to a release here.
+# Runs on GitHub's free runners for public repos. The source code stays in the private repo: this workflow
+# checks it out with the SOURCE_TOKEN secret and only the finished downloads are published.
+#
+# Starts by itself when the NAS publishes a release, or by hand: Actions > Build downloads > Run workflow.
+# (Pushing a tag name into .github/build-request also starts it.)
+#
+# One-time setup: Settings > Secrets and variables > Actions > New repository secret
+#   SOURCE_TOKEN = a fine-grained token with "Contents: Read-only" on g-nit/tunelist-manager-source
+name: Build downloads
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag: { description: "Release tag to add the files to, e.g. v1.3.0", required: true }
+      ref: { description: "Source branch to build", required: false, default: "release" }
+  push:
+    branches: [main]
+    paths: [".github/build-request"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.event.release.tag_name || inputs.tag || github.sha }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_REPO: g-nit/tunelist-manager-source
+  DATA_FILES: app_icon.ico app_icon_512.png icon_app_36.png icon_jellyfin_20.png icon_jellyfin_40.png icon_plex_20.png icon_plex_40.png
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      ref: ${{ steps.v.outputs.ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        env:
+          EVENT: ${{ github.event_name }}
+          REL_TAG: ${{ github.event.release.tag_name }}
+          IN_TAG: ${{ inputs.tag }}
+          IN_REF: ${{ inputs.ref }}
+          HAS_TOKEN: ${{ secrets.SOURCE_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != true ]; then
+            echo "::error::Add the SOURCE_TOKEN secret first (Settings > Secrets and variables > Actions). See the top of this file."
+            exit 1
+          fi
+          case "$EVENT" in
+            release) T="$REL_TAG" ;;
+            workflow_dispatch) T="$IN_TAG" ;;
+            push) T="$(head -n1 .github/build-request | tr -d '[:space:]')" ;;
+          esac
+          [ -n "$T" ] || { echo "::error::No release tag given"; exit 1; }
+          echo "tag=$T" >> "$GITHUB_OUTPUT"
+          echo "ref=${IN_REF:-release}" >> "$GITHUB_OUTPUT"
+          echo "Building $T from $SOURCE_REPO@${IN_REF:-release}"
+
+  windows:
+    needs: setup
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.SOURCE_REPO }}", ref: "${{ needs.setup.outputs.ref }}", token: "${{ secrets.SOURCE_TOKEN }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt pyinstaller
+      - run: python -m pytest -q -o faulthandler_timeout=90 tests
+      - name: Build
+        shell: bash
+        run: |
+          ADD=""; for f in $DATA_FILES; do ADD="$ADD --add-data $f;."; done
+          pyinstaller --onefile --noconsole --name "TuneList Manager" --icon app_icon.ico $ADD tunelist_manager.pyw
+          mkdir -p out && mv "dist/TuneList Manager.exe" out/TuneList-Manager-Windows.exe
+      - name: Add to the release
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload "${{ needs.setup.outputs.tag }}" out/* --clobber --repo "${{ github.repository }}"
+
+  macos:
+    needs: setup
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.SOURCE_REPO }}", ref: "${{ needs.setup.outputs.ref }}", token: "${{ secrets.SOURCE_TOKEN }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Test and build
+        run: |
+          pip install -r requirements-dev.txt pyinstaller
+          python -m pytest -q -o faulthandler_timeout=90 tests
+          ADD=""; for f in $DATA_FILES; do ADD="$ADD --add-data $f:."; done
+          pyinstaller --windowed --name "TuneList Manager" --icon app_icon.icns --osx-bundle-identifier app.tunelist.manager $ADD tunelist_manager.pyw
+          mkdir -p out && (cd dist && ditto -c -k --keepParent "TuneList Manager.app" ../out/TuneList-Manager-macOS.zip)
+      - name: Add to the release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload "${{ needs.setup.outputs.tag }}" out/* --clobber --repo "${{ github.repository }}"
+
+  linux-arm:
+    needs: setup
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: aarch64, platform: linux/arm64,  debarch: arm64, runner: ubuntu-24.04-arm, qemu: false }
+          - { label: armv7l,  platform: linux/arm/v7, debarch: armhf, runner: ubuntu-latest,    qemu: true }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.SOURCE_REPO }}", ref: "${{ needs.setup.outputs.ref }}", token: "${{ secrets.SOURCE_TOKEN }}" }
+      - uses: docker/setup-qemu-action@v3
+        if: matrix.qemu
+        with: { platforms: arm }
+      - name: Build, smoke-test and package
+        env: { TAG: "${{ needs.setup.outputs.tag }}" }
+        run: |
+          docker run --rm --platform "${{ matrix.platform }}" -e DATA_FILES \
+            -v "$PWD":/src -w /src debian:bookworm \
+            bash packaging/linux/build-in-container.sh "${{ matrix.label }}" "${{ matrix.debarch }}" "${TAG#v}"
+      - name: Add to the release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload "${{ needs.setup.outputs.tag }}" out/* --clobber --repo "${{ github.repository }}"
+
+  checksums:
+    needs: [setup, windows, macos, linux-arm]
+    if: ${{ !cancelled() && needs.setup.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rewrite SHA256SUMS.txt for every file on the release
+        env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ needs.setup.outputs.tag }}" }
+        run: |
+          mkdir all && cd all
+          gh release download "$TAG" --repo "${{ github.repository }}" --clobber
+          rm -f SHA256SUMS.txt
+          sha256sum -- * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release upload "$TAG" SHA256SUMS.txt --clobber --repo "${{ github.repository }}"
