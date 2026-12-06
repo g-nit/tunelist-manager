@@ -56,11 +56,25 @@ Every release includes `SHA256SUMS.txt` so you can check your download.
 Every copy ends with a plain-language results window: a progress bar and cover for each playlist, how many songs
 matched, and a "Songs not found" tab you can save as a spreadsheet.
 
-**Browse the music on your server and add songs to playlists** (free)
+**Browse your server's music right inside the app** (free)
 
-![Browsing the music library and adding songs to a playlist](screenshots/tunelist-browse-music.gif)
+![Browsing artists and albums, then adding songs to a playlist with a right-click](screenshots/tunelist-browse-music.gif)
 
-Your music is only loaded when you open the window, so the app still starts fast.
+Music is its own section in the main window. Pick **Artists**, **Albums** or **Songs** from the View menu, and choose
+small, medium or large covers. Artist photos and album covers load only for what is on screen, so even a huge
+library stays smooth, and nothing is fetched until you open the section, so the app still starts fast.
+
+![Artists with their pictures](screenshots/music-artists.png)
+
+Open an album to see its cover and songs. **Play** opens the song in your default player. To add songs, right-click
+them and pick a playlist from the list, or start a new one.
+
+![An album with its songs](screenshots/music-album.png)
+
+**Right-click almost anything** to save trips across the screen: playlists (edit, rename, merge, sort, copy, export,
+delete), artists, albums and songs.
+
+![The right-click menu for a playlist](screenshots/right-click-menu.png)
 
 **Clean up lots of playlists at once** (free)
 
@@ -87,7 +101,8 @@ for a month between checks. Everything else in the app is free and needs no key.
 ## What the free version does
 
 - Tick playlists, then clear their tracks, delete them, rename in bulk, merge, duplicate, remove repeated tracks or sort.
-- **Browse music:** search everything on your server and add songs to an existing or new playlist. The library loads only when you open it.
+- **Music section:** browse artists, albums and songs with pictures and covers, play a song, and add songs or whole albums to an existing or new playlist. Nothing loads until you open it.
+- **Right-click menus** on playlists, artists, albums and songs, with one-click "add to playlist" lists.
 - Edit one playlist by hand: remove, re-order, and add tracks by searching your library. Playlist covers are shown.
 - Safety first: an automatic backup before anything destructive, **dry run**, **Cancel**, **Retry failed**, and a saved log. Backups can be imported back.
 - Import and export M3U8, CSV and JSON.
